@@ -411,7 +411,8 @@ const midiOf=d=>12*(Math.floor(d/7)+1)+SEMI[letter(d)];
 
 /* ---------- staff drawing (shared) ---------- */
 // diatonic index d = octave*7 + letter (Do central = 28). base = d of bottom staff line.
-const S=18,H=S/2,BOT=0,X0=40,X1=580;
+const S=18,H=S/2,BOT=0,X0=40;let X1=580;
+const narrow=()=>window.innerWidth<600,C=()=>(130+X1)/2;
 const CLEF={sol:{base:30,g:'\u{1D11E}'},fa:{base:18,g:'\u{1D122}'}};
 const yOf=(d,base)=>BOT-(d-base)*H;
 function staffSvg(clef){
@@ -435,7 +436,7 @@ function whole(d,base,x,acc){
   if(acc)s+=`<text class="glyph a" x="${x-36}" y="${y+(acc>0?9.5:5)}" font-size="${4*S}">${acc>0?'♯':'♭'}</text>`;
   return s;
 }
-function setView(svg,top,bot){svg.setAttribute('viewBox',`0 ${top} 600 ${bot-top}`)}
+function setView(svg,top,bot,w=600){X1=w-20;svg.setAttribute('viewBox',`0 ${top} ${w} ${bot-top}`)}
 
 /* ---------- audio ---------- */
 let ac=null;
@@ -453,7 +454,7 @@ function tone(midi,when=0,dur=1.1,vol=.3){
 /* ---------- note reading ---------- */
 const rSvg=$('rStaff'),kb=$('kb'),rFb=$('rFb');
 let cur=null,last=null,lock=false,t0=0,rs,timer=null,left=60,running=false;
-const NX=360;
+
 const kOf=()=>+cfg.level-1;
 function rReset(){rs={ok:0,ko:0,streak:0,best:store.get('best',0),times:[],seen:[0,0,0,0,0,0,0],miss:[0,0,0,0,0,0,0]}}
 function buildKb(){
@@ -468,7 +469,7 @@ function pick(){
 }
 function rDraw(name){
   const base=CLEF[cur.c].base,d=cur.d,y=yOf(d,base),k=kOf(),down=d>=base+4;
-  setView(rSvg,Math.min(-4*S-2*k*H-56,-150),Math.max(2*k*H+56,90));
+  setView(rSvg,Math.min(-4*S-2*k*H-56,-130),Math.max(2*k*H+56,72),narrow()?380:600);const NX=C();
   let n='<g class="nt">'+quarter(d,base,NX);
   if(name){const ny=down?Math.min(y-24,BOT-4*S-14):Math.max(y+38,BOT+34);n+=`<text class="name" x="${NX}" y="${ny}">${name}</text>`}
   rSvg.innerHTML=staffSvg(cur.c)+n+'</g>';
@@ -540,17 +541,17 @@ function iPlayPair(rootMidi,topMidi,dir){
 }
 function iPlay(){if(q)iPlayPair(midiOf(q.rootD),q.top.midi,q.dir)}
 function iDraw(show){
-  setView(iSvg,-4*S-80,80);
+  setView(iSvg,-4*S-80,80,narrow()?400:600);
   let s=staffSvg('sol');
   const base=30;
-  if(!show){s+=`<text class="hint" x="${(X0+X1)/2+30}" y="${-2*S+6}">${q.dir==='asc'?'↗':q.dir==='desc'?'↘':'↕'}  ${tr(q.dir)}</text>`}
+  if(!show){s+=`<text class="hint" x="${C()}" y="${-2*S+6}">${q.dir==='asc'?'↗':q.dir==='desc'?'↘':'↕'}  ${tr(q.dir)}</text>`}
   else{
     const lo={d:q.rootD,acc:0},hi=q.top;let g='<g class="nt">';
-    if(q.dir==='harm'){const second=q.semis<=2;g+=whole(lo.d,base,330,0)+whole(hi.d,base,second?356:330,hi.acc)}
-    else{const [a,b]=q.dir==='asc'?[lo,hi]:[hi,lo];g+=whole(a.d,base,270,a.acc)+whole(b.d,base,420,b.acc)}
+    if(q.dir==='harm'){const second=q.semis<=2;g+=whole(lo.d,base,C()-15,0)+whole(hi.d,base,second?C()+11:C()-15,hi.acc)}
+    else{const [a,b]=q.dir==='asc'?[lo,hi]:[hi,lo];g+=whole(a.d,base,C()-80,a.acc)+whole(b.d,base,C()+70,b.acc)}
     const nm=n=>NAMES[letter(n.d)]+accName(n.acc);
     const lab=q.dir==='desc'?nm(hi)+' – '+nm(lo):nm(lo)+' – '+nm(hi);
-    g+=`<text class="name" x="345" y="62">${lab} · ${ivName(q.semis)}</text>`;
+    g+=`<text class="name" x="${C()}" y="62">${lab} · ${ivName(q.semis)}</text>`;
     s+=g+'</g>';
   }
   iSvg.innerHTML=s;
@@ -619,9 +620,9 @@ function dGen(){
 }
 const dStep=()=>cfg.dtempo==='slow'?1.0:.68;
 function dPlaySeq(seq){seq.forEach((d,i)=>tone(midiOf(d),i*dStep(),dStep()*1.25))}
-const dx=i=>{const n=+cfg.dlen,sp=430/n;return 140+sp*(i+.5)};
+const dx=i=>{const n=+cfg.dlen,sp=(X1-150)/n;return 140+sp*(i+.5)};
 function dDraw(){
-  setView(dSvg,-4*S-70,96);
+  setView(dSvg,-4*S-70,96,narrow()?Math.max(400,180+(+cfg.dlen)*36):600);
   let s=staffSvg('sol');const n=+cfg.dlen;
   for(let i=0;i<n;i++){const x=dx(i);if(!dchk)s+=`<line class="slot${i===dans.length?' on':''}" x1="${x-10}" x2="${x+10}" y1="52" y2="52"/>`}
   dans.forEach((d,i)=>{const cls=dchk?(d===dq[i]?' ok':' ko'):'';s+=`<g class="n${cls}">${quarter(d,30,dx(i))}</g>`});
@@ -702,15 +703,15 @@ function flash(m,c,ms=500){const k=keyEl(m);if(!k)return;k.classList.add(c);setT
 function clearMarks(){pkb.querySelectorAll('.next,.root,.good,.bad').forEach(k=>k.classList.remove('next','root','good','bad'))}
 function qNote(n,base,x,cls){const y=yOf(n.d,base);return `<g class="${cls||''}">`+quarter(n.d,base,x)+(n.acc?`<text class="glyph" x="${x-34}" y="${y+(n.acc>0?9.5:5)}" font-size="${4*S}">${n.acc>0?'♯':'♭'}</text>`:'')+'</g>'}
 function pDraw(){
-  setView(pSvg,-4*S-80,70);let s=staffSvg('sol');
-  if(cfg.pmode==='free'){ph.forEach((n,i)=>{s+=qNote(n,30,150+i*48)})}
+  setView(pSvg,-4*S-80,70,narrow()?400:600);let s=staffSvg('sol');const K=Math.floor((X1-150)/48)+1;
+  if(cfg.pmode==='free'){ph.slice(-K).forEach((n,i)=>{s+=qNote(n,30,150+i*48)})}
   else if(cfg.pmode==='ints'&&pq){
     const r={d:pq.rootD,acc:0};
-    if(!pq.done)s+=whole(r.d,30,250,0)+`<text class="hint" x="420" y="${-2*S+6}">${pq.dir==='asc'?'↗':'↘'} ${ivName(pq.semis)}</text>`;
-    else{const t={d:pq.tD,acc:pq.tAcc};s+=`<g class="nt">`+whole(r.d,30,250,0)+whole(t.d,30,400,t.acc)+`<text class="name" x="325" y="54">${NAMES[letter(r.d)]} – ${NAMES[letter(t.d)]}${accName(t.acc)} · ${ivName(pq.semis)}</text></g>`;
+    if(!pq.done)s+=whole(r.d,30,C()-100,0)+`<text class="hint" x="${C()+65}" y="${-2*S+6}">${pq.dir==='asc'?'↗':'↘'} ${ivName(pq.semis)}</text>`;
+    else{const t={d:pq.tD,acc:pq.tAcc};s+=`<g class="nt">`+whole(r.d,30,C()-100,0)+whole(t.d,30,C()+50,t.acc)+`<text class="name" x="${C()-25}" y="54">${NAMES[letter(r.d)]} – ${NAMES[letter(t.d)]}${accName(t.acc)} · ${ivName(pq.semis)}</text></g>`;
       pSvg.classList.add('ok')}
   }else if(cfg.pmode==='song'){
-    const song=SONGS[+cfg.song],st=Math.floor(pPos/9)*9,win=song.slice(st,st+9);
+    const song=SONGS[+cfg.song],st=Math.floor(pPos/K)*K,win=song.slice(st,st+K);
     win.forEach((n,i)=>{const k=st+i,x=140+i*48,nn=mNote(n.m);s+=qNote(nn,30,x,k<pPos?'done':k===pPos?'cur':'');
       if(cfg.plabels==='on')s+=`<text class="nm" x="${x}" y="56">${NAMES[nn.d%7]}</text>`});
   }
@@ -772,7 +773,8 @@ $('pBtns').addEventListener('click',e=>{const id=e.target.id;
   else if(id==='pRe')pSongReset()});
 $('songs').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;cfg.song=b.dataset.s;save();pButtons();pSongReset()});
 $('pL').addEventListener('click',()=>{pWs=Math.max(0,pWs-3);layoutPkb()});$('pR').addEventListener('click',()=>{pWs=Math.min(15-pV,pWs+3);layoutPkb()});
-window.addEventListener('resize',layoutPkb);
+let wasNarrow=narrow();
+window.addEventListener('resize',()=>{layoutPkb();if(narrow()!==wasNarrow){wasNarrow=narrow();if(cur)rDraw();if(q)iDraw(iDone);if(dq.length)dDraw();pDraw()}});
 function pMode(){pStopPlay();clearMarks();pSvg.classList.remove('ok');pButtons();
   if(cfg.pmode==='free'){pFb.textContent=tr('pFreeTxt');pWs=0;layoutPkb();pDraw()}
   else if(cfg.pmode==='ints'){pst={ok:0,ko:0};$('pOk').textContent=0;$('pKo').textContent=0;pIntNew()}
