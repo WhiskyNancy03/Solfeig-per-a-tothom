@@ -28,6 +28,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,"Segoe U
 header{display:flex;align-items:center;gap:16px 24px;flex-wrap:wrap;padding:12px max(4vw,16px);background:#16141a;color:#f4f2ee}
 h1{font:400 32px/1.05 "DM Serif Display",Georgia,serif;margin:0}
 h1 span{color:var(--acc);font-size:.62em;white-space:nowrap}
+h1 small{font:500 12px Inter,sans-serif;color:#8d8896;vertical-align:middle;letter-spacing:0}
 .tabs{display:flex;gap:4px;flex:1}
 .tabs button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border:0;border-bottom:3px solid transparent;background:none;color:#b9b5c2;cursor:pointer}
 .tabs button[aria-selected=true]{color:#fff;border-color:var(--acc)}
@@ -133,7 +134,7 @@ kbd{font:600 12px Inter,sans-serif;border:1px solid var(--line);border-radius:4p
 </head>
 <body>
 <header>
-  <h1>Solfeig <span>per a tothom</span></h1>
+  <h1>Solfeig <span>per a tothom</span> <small id="ver" title="Versió">v6</small></h1>
   <nav class="tabs" role="tablist">
     <button role="tab" data-tab="read" data-i="tRead">Lectura de notas</button>
     <button role="tab" data-tab="int" data-i="tInt">Intervalos</button>
