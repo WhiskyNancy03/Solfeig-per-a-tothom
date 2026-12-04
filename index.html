@@ -98,10 +98,11 @@ kbd{font:600 12px Inter,sans-serif;border:1px solid var(--line);border-radius:4p
 .big{font:400 72px/1 "DM Serif Display",serif;color:var(--acc);margin:10px 0}
 .kb.k8{grid-template-columns:repeat(8,minmax(0,1fr))}
 .kb.k8 .bk{width:calc(100%/8*0.58)}
+.kb .bk.act{pointer-events:auto;cursor:pointer;border:0;padding:0}.kb .bk.act:active{background:var(--acc)}
 #dStaff{cursor:pointer}
 .staff .n.ok .nh{fill:var(--ok)}.staff .n.ok .st{stroke:var(--ok)}
 .staff .n.ko .nh{fill:var(--ko)}.staff .n.ko .st{stroke:var(--ko)}
-.staff .ghost{fill:var(--ok);opacity:.5}
+.staff .gh{fill:var(--ok);opacity:.5}
 .staff .slot{stroke:var(--line);stroke-width:3;stroke-linecap:round}
 .staff .slot.on{stroke:var(--acc)}
 .staff .nm{font:600 15px Inter,sans-serif;text-anchor:middle;fill:var(--mute)}
@@ -134,7 +135,7 @@ kbd{font:600 12px Inter,sans-serif;border:1px solid var(--line);border-radius:4p
 </head>
 <body>
 <header>
-  <h1>Solfeig <span>per a tothom</span> <small id="ver" title="Versió">v6</small></h1>
+  <h1>Solfeig <span>per a tothom</span> <small id="ver" title="Versió">v7</small></h1>
   <nav class="tabs" role="tablist">
     <button role="tab" data-tab="read" data-i="tRead">Lectura de notas</button>
     <button role="tab" data-tab="int" data-i="tInt">Intervalos</button>
@@ -260,7 +261,7 @@ kbd{font:600 12px Inter,sans-serif;border:1px solid var(--line);border-radius:4p
       <div class="opt"><span data-i="dlen">Número de notas</span><div class="seg n" data-k="dlen">
         <button data-v="4">4</button><button data-v="6">6</button><button data-v="8">8</button><button data-v="10">10</button></div></div>
       <div class="opt"><span data-i="level">Nivel de dificultad</span><div class="seg n" data-k="dlevel">
-        <button data-v="1">1</button><button data-v="2">2</button><button data-v="3">3</button></div>
+        <button data-v="1">1</button><button data-v="2">2</button><button data-v="3">3</button><button data-v="4">4</button><button data-v="5">5</button></div>
         <p id="dLvlTxt"></p></div>
       <div class="opt"><span data-i="tempo">Velocidad</span><div class="seg" data-k="dtempo">
         <button data-v="slow" data-i="slow">Lenta</button><button data-v="normal" data-i="normal">Normal</button></div></div>
@@ -351,7 +352,8 @@ const T={
   pHelp:'También con el teclado del ordenador: <kbd>A</kbd> = Do, <kbd>W</kbd> = Do♯, <kbd>S</kbd> = Re… hasta <kbd>K</kbd> = Do agudo. En el móvil, gira la pantalla para ver más teclas.',
   songNames:['Himno de la alegría','Estrellita, ¿dónde estás?','Campanero (Frère Jacques)','Cumpleaños feliz','Noche de paz'],
   tDic:'Dictado',done:'Dictados',perf:'Perfectos',notesPct:'% notas',dlen:'Número de notas',tempo:'Velocidad',slow:'Lenta',normal:'Normal',dtonic:'Primera y última nota',tStart:'Empieza en Do',tBoth:'Empieza y acaba en Do',tFree:'Libre',ref:'Do de referencia',mine:'Escuchar lo mío',del:'Borrar',check:'Comprobar',newD:'Nuevo dictado',
-  dlv:{1:'Notas seguidas (grados conjuntos) y alguna nota repetida.',2:'Grados conjuntos, notas repetidas y saltos de tercera.',3:'Cualquier salto, hasta la octava.'},
+  dlv:{1:'Notas seguidas (grados conjuntos) y alguna nota repetida.',2:'Grados conjuntos, notas repetidas y saltos de tercera.',3:'Cualquier salto, hasta la octava.',4:'Ámbito ampliado: de La grave a Mi agudo, con líneas adicionales y saltos de hasta la octava.',5:'Como el 4, con alteraciones: tonalidad de Sol mayor (Fa♯) o de Fa mayor (Si♭).'},
+  dAccHint:'Las notas alteradas se tocan en las teclas negras.',
   dStart:'Pulsa «Escuchar» y escribe las notas tocando el pentagrama o las teclas.',dFull:'Ya están todas las notas. Pulsa «Comprobar».',
   dRes:(c,n)=>c===n?'¡Perfecto! '+n+' de '+n+'.':c+' de '+n+' bien. Debajo, en verde, la nota que sonaba.',
   low:'grave',high:'agudo',
@@ -372,7 +374,8 @@ const T={
   pHelp:'You can also use the computer keyboard: <kbd>A</kbd> = C, <kbd>W</kbd> = C♯, <kbd>S</kbd> = D… up to <kbd>K</kbd> = high C. On a phone, turn the screen sideways to see more keys.',
   songNames:['Ode to Joy','Twinkle, Twinkle, Little Star','Frère Jacques','Happy Birthday','Silent Night'],
   tDic:'Dictation',done:'Dictations',perf:'Perfect',notesPct:'% notes',dlen:'Number of notes',tempo:'Speed',slow:'Slow',normal:'Normal',dtonic:'First and last note',tStart:'Starts on C',tBoth:'Starts and ends on C',tFree:'Free',ref:'Reference C',mine:'Play mine',del:'Delete',check:'Check',newD:'New dictation',
-  dlv:{1:'Stepwise notes and the odd repeated note.',2:'Steps, repeated notes and leaps of a third.',3:'Any leap, up to the octave.'},
+  dlv:{1:'Stepwise notes and the odd repeated note.',2:'Steps, repeated notes and leaps of a third.',3:'Any leap, up to the octave.',4:'Wider range: from low A to high E, with ledger lines and leaps up to the octave.',5:'Like level 4, with accidentals: G major (F♯) or F major (B♭).'},
+  dAccHint:'Play altered notes on the black keys.',
   dStart:'Press “Listen” and write the notes by tapping the staff or the keys.',dFull:'All the notes are in. Press “Check”.',
   dRes:(c,n)=>c===n?'Perfect! '+n+' out of '+n+'.':c+' out of '+n+' right. Below, in green, the note that was played.',
   low:'(low)',high:'(high)',
@@ -393,7 +396,8 @@ const T={
   pHelp:'També amb el teclat de l\'ordinador: <kbd>A</kbd> = Do, <kbd>W</kbd> = Do♯, <kbd>S</kbd> = Re… fins a <kbd>K</kbd> = Do agut. Al mòbil, gira la pantalla per veure més tecles.',
   songNames:['Himne de l\'alegria','Estrelleta, on ets?','Frère Jacques','Per molts anys','Nit de pau'],
   tDic:'Dictat',done:'Dictats',perf:'Perfectes',notesPct:'% notes',dlen:'Nombre de notes',tempo:'Velocitat',slow:'Lenta',normal:'Normal',dtonic:'Primera i última nota',tStart:'Comença en Do',tBoth:'Comença i acaba en Do',tFree:'Lliure',ref:'Do de referència',mine:'Escoltar el meu',del:'Esborrar',check:'Comprovar',newD:'Nou dictat',
-  dlv:{1:'Notes seguides (graus conjunts) i alguna nota repetida.',2:'Graus conjunts, notes repetides i salts de tercera.',3:'Qualsevol salt, fins a l\'octava.'},
+  dlv:{1:'Notes seguides (graus conjunts) i alguna nota repetida.',2:'Graus conjunts, notes repetides i salts de tercera.',3:'Qualsevol salt, fins a l\'octava.',4:'Àmbit ampliat: de La greu a Mi agut, amb línies addicionals i salts de fins a l\'octava.',5:'Com el 4, amb alteracions: tonalitat de Sol major (Fa♯) o de Fa major (Si♭).'},
+  dAccHint:'Les notes alterades es toquen a les tecles negres.',
   dStart:'Prem «Escoltar» i escriu les notes tocant el pentagrama o les tecles.',dFull:'Ja hi són totes les notes. Prem «Comprovar».',
   dRes:(c,n)=>c===n?'Perfecte! '+n+' de '+n+'.':c+' de '+n+' bé. A sota, en verd, la nota que sonava.',
   low:'greu',high:'agut',
@@ -588,72 +592,88 @@ function iScore(){
 function iRestart(){iReset();buildIvs();iScore();q=null;iLast=null;iNew()}
 
 /* ---------- dictation ---------- */
-const dSvg=$('dStaff'),dkb=$('dkb'),dFb=$('dFb'),DLO=28,DHI=35;
+// notes are {d,acc}: d = diatonic index (Do central = 28), acc = -1/0/1
+const dSvg=$('dStaff'),dkb=$('dkb'),dFb=$('dFb');
 let dq=[],dans=[],dchk=false,ds;
-const dNames=()=>[NAMES[0]+' '+tr('low'),...NAMES.slice(1),NAMES[0]+' '+tr('high')];
-function dReset(){ds={done:0,perf:0,ok:0,tot:0,seen:Array(8).fill(0),miss:Array(8).fill(0)}}
+const dLv=()=>+cfg.dlevel;
+const dRange=()=>dLv()>=4?[26,37]:[28,35];
+const nm=n=>({d:n.d,acc:n.acc||0});
+const nMidi=n=>midiOf(n.d)+(n.acc||0);
+const nLabel=n=>NAMES[letter(n.d)]+accName(n.acc||0)+(n.d<=28?' '+tr('low'):n.d>=35?' '+tr('high'):'');
+function dReset(){ds={done:0,perf:0,ok:0,tot:0,st:{}}}
 function buildDkb(){
-  dkb.innerHTML=[...NAMES,NAMES[0]].map((n,i)=>`<button class="wk" data-d="${DLO+i}" aria-label="${n}">${n}<small>${i+1}</small></button>`).join('')+
-   [1,2,4,5,6].map(i=>`<div class="bk" style="left:calc(${i}*(100% + 4px)/8 - 2px - (100%/8*0.29))"></div>`).join('');
+  const [lo,hi]=dRange(),W=hi-lo+1,act=dLv()>=5;
+  dkb.style.gridTemplateColumns=`repeat(${W},minmax(0,1fr))`;
+  let h='';for(let d=lo;d<=hi;d++){const k=d-28;h+=`<button class="wk" data-d="${d}" aria-label="${nLabel({d})}">${NAMES[letter(d)]}${k>=0&&k<8?`<small>${k+1}</small>`:''}</button>`}
+  for(let d=lo+1;d<=hi;d++){if(![3,0].includes(letter(d))){const i=d-lo;
+    h+=act?`<button class="bk act" data-d="${d-1}" data-acc="1" aria-label="${NAMES[letter(d-1)]}♯" style="left:calc(${i}*(100% + 4px)/${W} - 2px - (100%/${W}*0.29));width:calc(100%/${W}*0.58)"></button>`
+       :`<div class="bk" style="left:calc(${i}*(100% + 4px)/${W} - 2px - (100%/${W}*0.29));width:calc(100%/${W}*0.58)"></div>`}}
+  dkb.innerHTML=h;
 }
 function dGen(){
-  const n=+cfg.dlen,mx={1:1,2:2,3:7}[cfg.dlevel],mode=cfg.dtonic,T=[DLO,DHI];
+  const n=+cfg.dlen,lv=dLv(),mx={1:1,2:2,3:7,4:7,5:7}[lv],mode=cfg.dtonic,T=[28,35],[LO,HI]=dRange();
   const hist=store.get('dhist',[]);
   const one=()=>{
-    const q=[mode==='free'?DLO+Math.floor(Math.random()*8):DLO];
+    const q=[mode==='free'?LO+Math.floor(Math.random()*(HI-LO+1)):28];
     for(let i=1;i<n;i++){
       const p=q[i-1],left=n-1-i,rep=i>1&&q[i-2]===p;let w=[];
-      for(let d=DLO;d<=DHI;d++){const st=Math.abs(d-p);
+      for(let d=LO;d<=HI;d++){const st=Math.abs(d-p);
         if(st>mx||(st===0&&rep))continue;
         if(mode==='both'){const reach=Math.min(...T.map(t=>Math.abs(t-d)));if(left===0?!T.includes(d):reach>left*mx+1)continue}
-        // weights: repeated note rare, small motion more frequent than big leaps
         const wt=st===0?1:Math.max(1,5-st);for(let k=0;k<wt;k++)w.push(d)}
       if(!w.length)return null;
       q.push(w[Math.floor(Math.random()*w.length)]);
     }
     return q;
   };
+  // level 5: G major (F sharp) or F major (B flat); every F or B in the dictation is altered
+  const key=lv>=5?(Math.random()<.5?{l:3,acc:1}:{l:6,acc:-1}):null;
+  const spellQ=q=>q.map(d=>({d,acc:key&&letter(d)===key.l?key.acc:0}));
+  const sig=q=>q.map(x=>x.d+':'+x.acc).join('.');
   let best=null;
-  for(let t=0;t<300;t++){const q=one();if(!q)continue;best=q;if(!hist.includes(q.join('.')))break}
-  if(!best)best=Array.from({length:n},(_,i)=>DLO+Math.min(i,7));
-  hist.push(best.join('.'));store.set('dhist',hist.slice(-300));
+  for(let t=0;t<300;t++){const q=one();if(!q)continue;const sq=spellQ(q);if(key&&!sq.some(x=>x.acc))continue;best=sq;if(!hist.includes(sig(sq)))break}
+  if(!best)best=Array.from({length:n},(_,i)=>({d:28+Math.min(i,7),acc:0}));
+  hist.push(sig(best));store.set('dhist',hist.slice(-300));
   return best;
 }
 const dStep=()=>cfg.dtempo==='slow'?1.0:.68;
-function dPlaySeq(seq){seq.forEach((d,i)=>tone(midiOf(d),i*dStep(),dStep()*1.25))}
+function dPlaySeq(seq){seq.forEach((n,i)=>tone(nMidi(n),i*dStep(),dStep()*1.25))}
 const dx=i=>{const n=+cfg.dlen,sp=(X1-150)/n;return 140+sp*(i+.5)};
+function dAcc(n,x,cls){if(!n.acc)return '';const y=yOf(n.d,30);return `<text class="glyph${cls?' '+cls:''}" x="${x-27}" y="${y+(n.acc>0?8:4.5)}" font-size="${3.5*S}">${n.acc>0?'♯':'♭'}</text>`}
 function dDraw(){
-  setView(dSvg,-4*S-70,96,narrow()?Math.max(400,180+(+cfg.dlen)*36):600);
-  let s=staffSvg('sol');const n=+cfg.dlen;
-  for(let i=0;i<n;i++){const x=dx(i);if(!dchk)s+=`<line class="slot${i===dans.length?' on':''}" x1="${x-10}" x2="${x+10}" y1="52" y2="52"/>`}
-  dans.forEach((d,i)=>{const cls=dchk?(d===dq[i]?' ok':' ko'):'';s+=`<g class="n${cls}">${quarter(d,30,dx(i))}</g>`});
+  const lv=dLv();
+  setView(dSvg,lv>=4?-4*S-84:-4*S-70,lv>=4?100:96,narrow()?Math.max(400,180+(+cfg.dlen)*36):600);
+  let s=staffSvg('sol');const n=+cfg.dlen,yN=lv>=4?68:62;
+  for(let i=0;i<n;i++){const x=dx(i);if(!dchk)s+=`<line class="slot${i===dans.length?' on':''}" x1="${x-10}" x2="${x+10}" y1="${yN-8}" y2="${yN-8}"/>`}
+  dans.forEach((a,i)=>{const cls=dchk?(dq[i]&&nMidi(a)===nMidi(dq[i])?' ok':' ko'):'';s+=`<g class="n${cls}">${quarter(a.d,30,dx(i))}${dAcc(a,dx(i))}</g>`});
   if(dchk){
-    dq.forEach((d,i)=>{const x=dx(i),good=dans[i]===d;
-      if(!good){const y=yOf(d,30);s+=ledgers(d,30,x)+`<ellipse class="ghost" cx="${x}" cy="${y}" rx="11.5" ry="8" transform="rotate(-20 ${x} ${y})"/>`}
-      s+=`<text class="nm ${good?'ok':'ok'}" x="${x}" y="${good?62:62}">${NAMES[letter(d)]}</text>`;
-      if(!good&&dans[i]!=null)s+=`<text class="nm ko" x="${x}" y="82">${NAMES[letter(dans[i])]}</text>`});
+    dq.forEach((c,i)=>{const x=dx(i),a=dans[i],good=a&&nMidi(a)===nMidi(c);
+      if(!good){const y=yOf(c.d,30);s+=ledgers(c.d,30,x)+`<ellipse class="gh" cx="${x}" cy="${y}" rx="11.5" ry="8" transform="rotate(-20 ${x} ${y})"/>`+dAcc(c,x,'gh')}
+      s+=`<text class="nm ok" x="${x}" y="${yN}">${NAMES[letter(c.d)]}${accName(c.acc)}</text>`;
+      if(!good&&a)s+=`<text class="nm ko" x="${x}" y="${yN+20}">${NAMES[letter(a.d)]}${accName(a.acc)}</text>`});
   }
   dSvg.innerHTML=s;
   $('dCheck').disabled=dchk||!dans.length;$('dDel').disabled=dchk||!dans.length;$('dMine').disabled=!dans.length;
 }
-function dInput(d){
+function dInput(d,acc=0){
   if(dchk)return;const n=+cfg.dlen;if(dans.length>=n){dFb.textContent=tr('dFull');return}
-  d=Math.max(DLO,Math.min(DHI,d));dans.push(d);tone(midiOf(d),0,.6);dDraw();
+  const [lo,hi]=dRange();d=Math.max(lo,Math.min(hi,d));
+  const note={d,acc};dans.push(note);tone(nMidi(note),0,.6);dDraw();
   dFb.textContent=dans.length===n?tr('dFull'):'';
 }
 function dCheck(){
   if(dchk||!dans.length)return;dchk=true;let c=0;
-  dq.forEach((d,i)=>{ds.seen[d-DLO]++;if(dans[i]===d)c++;else ds.miss[d-DLO]++});
+  dq.forEach((q,i)=>{const k=nMidi(q),r=ds.st[k]||(ds.st[k]={n:q,m:0,s:0});r.s++;if(dans[i]&&nMidi(dans[i])===k)c++;else r.m++});
   ds.done++;ds.ok+=c;ds.tot+=dq.length;if(c===dq.length)ds.perf++;
   dDraw();dFb.textContent=tr('dRes')(c,dq.length);dScore();$('dNew').focus();
 }
 function dScore(){
   $('dDone').textContent=ds.done;$('dPerf').textContent=ds.perf;$('dPc').textContent=ds.tot?Math.round(ds.ok/ds.tot*100)+' %':'–';
-  bars($('dBars'),dNames().map((n,i)=>[n,ds.miss[i],ds.seen[i]]));
+  bars($('dBars'),Object.keys(ds.st).map(Number).sort((a,b)=>a-b).map(k=>[nLabel(ds.st[k].n),ds.st[k].m,ds.st[k].s]));
 }
-function dNew(play){dq=dGen();dans=[];dchk=false;dDraw();dFb.textContent=tr('dStart');if(play)setTimeout(()=>dPlaySeq(dq),150)}
+function dNew(play){buildDkb();dq=dGen();dans=[];dchk=false;dDraw();dFb.textContent=tr('dStart')+(dLv()>=5?' '+tr('dAccHint'):'');if(play)setTimeout(()=>dPlaySeq(dq),150)}
 function dTexts(){$('dLvlTxt').textContent=tr('dlv')[cfg.dlevel];$('dLvlTag').textContent=tr('lvlTag')(cfg.dlevel)}
-dkb.addEventListener('click',e=>{const b=e.target.closest('.wk');if(b)dInput(+b.dataset.d)});
+dkb.addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(b)dInput(+b.dataset.d,+(b.dataset.acc||0))});
 dSvg.addEventListener('click',e=>{const pt=dSvg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const p=pt.matrixTransform(dSvg.getScreenCTM().inverse());dInput(Math.round(30-p.y/H))});
 $('dPlay').addEventListener('click',()=>dPlaySeq(dq));$('dRef').addEventListener('click',()=>tone(60,0,1.4));
 $('dMine').addEventListener('click',()=>dPlaySeq(dans));
@@ -826,8 +846,8 @@ document.addEventListener('keydown',e=>{
     if(k in KEYMAP){const m=KEYMAP[k];if(!active.has('k'+m)){const stop=down(m);active.set('k'+m,{m,stop});press(m)}e.preventDefault()}
   }else if(cfg.tab==='dic'){
     const DK={a:0,s:1,d:2,f:3,g:4,h:5,j:6,k:7};
-    if(k>='1'&&k<='8'){dInput(DLO+(+k-1));e.preventDefault()}
-    else if(k in DK){dInput(DLO+DK[k]);e.preventDefault()}
+    if(k>='1'&&k<='8'){dInput(28+(+k-1));e.preventDefault()}
+    else if(k in DK){dInput(28+DK[k]);e.preventDefault()}
     else if(k==='backspace'){$('dDel').click();e.preventDefault()}
     else if(k===' '){dPlaySeq(dq);e.preventDefault()}
     else if(k==='r'){tone(60,0,1.4)}
