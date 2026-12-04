@@ -796,7 +796,7 @@ function syncSeg(){document.querySelectorAll('.seg').forEach(g=>g.querySelectorA
 function showTab(){
   document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===cfg.tab));
   $('pRead').hidden=cfg.tab!=='read';$('pInt').hidden=cfg.tab!=='int';$('pDic').hidden=cfg.tab!=='dic';$('pPia').hidden=cfg.tab!=='pia';
-  const at=document.querySelector('.tabs [aria-selected=true]');if(at){const n=at.parentElement;n.scrollLeft=at.offsetLeft-(n.clientWidth-at.offsetWidth)/2}
+  const at=document.querySelector('.tabs [aria-selected=true]');if(at){const n=at.parentElement,r=at.getBoundingClientRect(),nr=n.getBoundingClientRect();if(r.left<nr.left||r.right>nr.right)n.scrollLeft+=r.left-nr.left-(n.clientWidth-r.width)/2}
 }
 document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{cfg.tab=b.dataset.tab;save();showTab();if(cfg.tab==='int'&&!q)iNew()}));
 kb.addEventListener('click',e=>{const b=e.target.closest('.wk');if(b)rAnswer(+b.dataset.n)});
@@ -804,7 +804,7 @@ ivs.addEventListener('click',e=>{const b=e.target.closest('.iv');if(b)iAnswer(+b
 const READK=['clef','level','mode'],INTK=['ilevel','dir'],DICK=['dlen','dlevel','dtonic'],PIAK=['pmode','pilevel','pdir','pguide'];
 document.querySelectorAll('.seg').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=g.dataset.k;cfg[k]=b.dataset.v;save();syncSeg();
   if(READK.includes(k)){applyLang();rRestart()} if(INTK.includes(k))iRestart(); if(DICK.includes(k)){dTexts();dNew(false)} if(PIAK.includes(k))pMode(); if(k==='plabels'){buildPkb();pDraw();if(cfg.pmode==='song')pGuide();if(cfg.pmode==='ints'&&pq&&!pq.done)keyEl(pq.rootM)?.classList.add('root')}}));
-document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>{cfg.lang=b.dataset.lang;store.set('langPicked',true);save();applyLang();rFb.textContent=tr('start')}));
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>{cfg.lang=b.dataset.lang;store.set('langPicked',true);save();setTimeout(showTab,0);applyLang();rFb.textContent=tr('start')}));
 $('rGo').addEventListener('click',rRestart);$('again').addEventListener('click',rRestart);
 $('iGo').addEventListener('click',iRestart);$('iPlay').addEventListener('click',iPlay);$('iNext').addEventListener('click',iNew);
 const KEYS={a:0,s:1,d:2,f:3,g:4,h:5,j:6};
