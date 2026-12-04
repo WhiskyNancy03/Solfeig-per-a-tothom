@@ -796,6 +796,7 @@ function syncSeg(){document.querySelectorAll('.seg').forEach(g=>g.querySelectorA
 function showTab(){
   document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===cfg.tab));
   $('pRead').hidden=cfg.tab!=='read';$('pInt').hidden=cfg.tab!=='int';$('pDic').hidden=cfg.tab!=='dic';$('pPia').hidden=cfg.tab!=='pia';
+  const at=document.querySelector('.tabs [aria-selected=true]');if(at){const n=at.parentElement;n.scrollLeft=at.offsetLeft-(n.clientWidth-at.offsetWidth)/2}
 }
 document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{cfg.tab=b.dataset.tab;save();showTab();if(cfg.tab==='int'&&!q)iNew()}));
 kb.addEventListener('click',e=>{const b=e.target.closest('.wk');if(b)rAnswer(+b.dataset.n)});

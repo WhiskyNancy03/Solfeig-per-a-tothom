@@ -1,5 +1,5 @@
 // Solfeig per a tothom: funciona sin conexión. Sube VERSION cada vez que cambies index.html.
-const VERSION = 'solfeig-v1';
+const VERSION = 'solfeig-v2';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
