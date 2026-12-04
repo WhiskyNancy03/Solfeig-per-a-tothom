@@ -100,21 +100,21 @@ button,input,label{font:inherit}
 <script>
 {
 const P=[
- {id:'cargol',name:'En cargol i na granota',meta:'Fa major · 2/4 · comença amb anacrusi',key:'F',q:80,pick:1,tonic:65,dc:false,
+ {id:'cargol',name:'En cargol i na granota',meta:'Sense armadura · 2/4 · anacrusi · do = Fa',key:'F',q:80,pick:1,tonic:65,dc:false,
   body:`!mf!.c.c | .A.A .d.d | .c.c .c.c | .A.A .d.d | .c2 !p!FF |
 w: Ha plo-gut da-munt l'her-be-ta i~en car-gol, tot ei-xe-rit, ja s'es-
 @w: s s m m l l s s s s m m l l s d d
 A4 | F2 .G.G | .c2 .c2 | z2 !f!FG | Ac GG | F2 z2 |]
 w: ti-ra~i treu ba-nye-ta, cap a cór-rer~a-vui, s'ha dit.
 @w: m d r r s s d r m s r r d`},
- {id:'circ',name:'El circ',meta:'Do major · 2/4 · D.C. al Fi',key:'C',q:92,pick:0,tonic:60,dc:true,fineBeats:16,
+ {id:'circ',name:'El circ',meta:'Sense armadura · 2/4 · D.C. al Fi · do = Do',key:'C',q:92,pick:0,tonic:60,dc:true,fineBeats:16,
   body:`!p!G2 G2 | cA G2 | GA GA | G2 c2 | !f!G2 G2 | cA G2 | GA GE | C4 !fine! ||
 w: El circ ha~ar-ri-bat, ti-ro-li-ro-li-ro, el circ ha~ar-ri-bat, ti-ro-li-ro-lat.
 @w: s s d' l s s l s l s d' s s d' l s s l s m d
 !mf!E2 | E2 CE | G2 GG | G2 EC | D2 !p!E2 | E2 CE | G2 GG | A2 GE | D4 !D.C.! |]
 w: Jo veig un pa-llas-so to-cant el trom-bó i~un al-tre li cla-va un cop de bas-tó.
 @w: m m d m s s s s m d r m m d m s s s l s m r`},
- {id:'poble',name:'El meu poble',meta:'Fa major · 2/4 · comença amb anacrusi',key:'F',q:84,pick:1,tonic:65,dc:false,
+ {id:'poble',name:'El meu poble',meta:'Sense armadura · 2/4 · anacrusi · do = Fa',key:'F',q:84,pick:1,tonic:65,dc:false,
   body:`!mf!cc | dd cA | F2 A2 | AA Ac | AF G2 |
 w: El meu po-ble té~u-na pla-ça ple-na d'ar-bres i de sol,
 @w: s s l l s m d m m m m s m d r
@@ -132,7 +132,7 @@ let vis=null,timer=null,ac=null,playing=false,pass=1,lastEls=[],timeouts=[],temp
 
 function abcFor(p,sol){
   const body=p.body.split('\n').filter(l=>sol||!l.startsWith('@w:')).map(l=>l.replace(/^@w:/,'w:')).join('\n');
-  return `X:1\nM:2/4\nL:1/8\nK:${p.key}\n%%vocalfont Times 13\n${body}\n`;
+  return `X:1\nM:2/4\nL:1/8\nK:C\n%%vocalfont Times 13\n${body}\n`;
 }
 function qpm(){return +$('tmp').value}
 function audio(){if(!ac){const C=window.AudioContext||window.webkitAudioContext;ac=new C()}if(ac.state==='suspended')ac.resume();return ac}
