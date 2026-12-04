@@ -90,6 +90,7 @@ button,input,label{font:inherit}
     <button class="btn" id="ref">Nota de referència</button>
     <div class="tempo"><label for="tmp">Tempo</label><input type="range" id="tmp" min="40" max="130" step="2"><output id="tmpo"></output></div>
     <label class="chk"><input type="checkbox" id="cnt" checked> Compte d'entrada</label>
+    <label class="chk"><input type="checkbox" id="hide"> Amaga el nom de la nota</label>
     <label class="chk"><input type="checkbox" id="loop"> En bucle</label>
   </div>
   <p class="note">Transcrit a partir de l'escaneig de les pàgines 44, 46 i 54 (només els dos primers pentagrames de cada cançó). <em>El circ</em> segueix el D.C. al Fi: sona A, B i torna a A fins a «Fi».</p>
@@ -149,7 +150,7 @@ function click(strong,when){
 }
 function beatDot(i){[...$('beat').children].forEach((d,k)=>d.classList.toggle('on',k===i))}
 function clearHl(){lastEls.forEach(e=>e.classList.remove('hl'));lastEls=[]}
-function show(pitch){const n=NAMES[pitch]||'';$('syl').textContent=n.replace(' agut','');$('nm').textContent=n.includes('agut')?'agut':''}
+function show(pitch){if($('hide').checked){$('syl').textContent='?';$('nm').textContent='llegeix-la al pentagrama';return}const n=NAMES[pitch]||'';$('syl').textContent=n.replace(' agut','');$('nm').textContent=n.includes('agut')?'agut':''}
 
 function render(){
   stop();
@@ -201,6 +202,7 @@ $('tabs').addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='Arrow
 $('play').addEventListener('click',()=>playing?stop():start());
 $('ref').addEventListener('click',()=>{tone(cur.tonic,1200,1);show(cur.tonic);$('nm').textContent='nota final de la cançó'});
 $('tmp').addEventListener('input',()=>{$('tmpo').textContent='♩ = '+$('tmp').value;tempos[cur.id]=+$('tmp').value;store.set('tempos',tempos);if(playing){stop()}});
+$('hide').checked=store.get('hide',false);$('hide').addEventListener('change',()=>store.set('hide',$('hide').checked));
 $('cnt').checked=store.get('cnt',true);$('cnt').addEventListener('change',()=>store.set('cnt',$('cnt').checked));
 document.addEventListener('keydown',e=>{if(e.code==='Space'&&e.target===document.body){e.preventDefault();playing?stop():start()}});
 setTempo();render();
