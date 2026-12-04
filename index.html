@@ -844,6 +844,21 @@ dTexts();dScore();dNew(false);
 buildPkb();pMode();
 }
 </script>
-<script>if('serviceWorker' in navigator&&location.protocol.startsWith('http')){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script>
+<style>#upd{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:9;max-width:calc(100% - 32px);min-height:48px;padding:0 20px;border:0;border-radius:24px;background:#e8462b;color:#fff;font:700 15px Inter,system-ui,sans-serif;box-shadow:0 8px 24px #0005;cursor:pointer}</style>
+<script>
+if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
+  const had=!!navigator.serviceWorker.controller;
+  window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(reg=>{
+    // Comprova si hi ha versió nova cada cop que l'app torna a primer pla
+    document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')reg.update().catch(()=>{})});
+  }).catch(()=>{}));
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{
+    if(!had||document.getElementById('upd'))return;
+    const t={ca:'Hi ha una versió nova · Toca per actualitzar',es:'Hay una versión nueva · Toca para actualizar',en:'A new version is available · Tap to update'};
+    const b=document.createElement('button');b.id='upd';b.textContent=t[document.documentElement.lang]||t.ca;
+    b.onclick=()=>location.reload();document.body.appendChild(b);
+  });
+}
+</script>
 </body>
 </html>
